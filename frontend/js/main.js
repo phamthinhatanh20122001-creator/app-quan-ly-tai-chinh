@@ -26,23 +26,29 @@ function loadChartData() {
         .then(response => response.json())
         .then(data => {
             console.log("Dữ liệu thô nhận từ Python:", data);
+           // Hàm tự động gọi lên Python để lấy số liệu thực tế từ MySQL
+function loadChartData() {
+    fetch(`${API_URL}/analytics`)
+        .then(response => response.json())
+        .then(data => {
+            console.log("Dữ liệu thô nhận từ Python:", data);
             
-            // Khởi tạo mảng dữ liệu tương ứng với 4 danh mục chi tiêu [Ăn uống, Di chuyển, Mua sắm, Hóa đơn]
+            // Khởi tạo mảng dữ liệu gồm 4 số 0 cho: [Ăn uống, Di chuyển, Mua sắm, Hóa đơn]
             let chartData =;
             
             if (Array.isArray(data)) {
                 data.forEach(item => {
-                    // Sửa lỗi: Sử dụng parseFloat thay vì float
-                    if (item.id === 3) chartData[0] = parseFloat(item.total) || 0; // Ăn uống
-                    if (item.id === 4) chartData[1] = parseFloat(item.total) || 0; // Di chuyển
-                    if (item.id === 5) chartData[2] = parseFloat(item.total) || 0; // Mua sắm
-                    if (item.id === 6) chartData[3] = parseFloat(item.total) || 0; // Hóa đơn
+                    // Cú pháp JS chuẩn: Sử dụng dấu ngoặc vuông [] để gán giá trị vào mảng
+                    if (item.id === 3) chartData[0] = parseFloat(item.total) || 0; // Ăn uống -> Vị trí số 0
+                    if (item.id === 4) chartData[1] = parseFloat(item.total) || 0; // Di chuyển -> Vị trí số 1
+                    if (item.id === 5) chartData[2] = parseFloat(item.total) || 0; // Mua sắm -> Vị trí số 2
+                    if (item.id === 6) chartData[3] = parseFloat(item.total) || 0; // Hóa đơn -> Vị trí số 3
                 });
             }
 
             console.log("Mảng dữ liệu nạp vào Chart.js:", chartData);
             
-            // Nạp mảng dữ liệu sạch vào biểu đồ và ép vẽ lại
+            // Nạp mảng dữ liệu vào biểu đồ và ép vẽ lại
             spendingChart.data.datasets[0].data = chartData;
             spendingChart.update();
         })
