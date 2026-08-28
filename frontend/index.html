@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng Quản lý Tài chính Thông minh</title>
+    <!-- Nhúng file style.css để làm đẹp giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Nhúng thư viện Chart.js để vẽ biểu đồ phân tích -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+    <!-- THANH CẢNH BÁO TỐI GIẢN (Ẩn mặc định, chỉ hiện khi Python báo vượt hạn mức) -->
+    <div id="alert-zone" class="alert-banner hidden">
+        <span id="alert-message">⚠️ Cảnh báo: Bạn đã tiêu vượt hạn mức!</span>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Trợ Lý Tài Chính Cá Nhân</h1>
+            <p>Giải pháp tối ưu hóa dòng tiền ứng dụng logic thông minh</p>
+        </header>
+
+        <!-- BẢNG ĐIỀU KHIỂN CHÍNH (DASHBOARD) -->
+        <main class="dashboard-grid">
+            
+            <!-- CỘT TRÁI: NHẬP LIỆU & THEO DÕI -->
+            <section class="card form-section">
+                <h2>📝 Nhập Giao Dịch Mới</h2>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="wallet">Chọn Ví/Tài khoản:</label>
+                        <select id="wallet" required>
+                            <option value="1">Tiền mặt</option>
+                            <option value="2">Thẻ Vietcombank</option>
+                            <option value="3">Ví MoMo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Danh mục:</label>
+                        <select id="category" required>
+                            <!-- Khoản chi -->
+                            <option value="3">Ăn uống (Chi)</option>
+                            <option value="4">Di chuyển (Chi)</option>
+                            <option value="5">Mua sắm (Chi)</option>
+                            <option value="6">Hóa đơn điện nước (Chi)</option>
+                            <!-- Khoản thu -->
+                            <option value="1">Lương (Thu)</option>
+                            <option value="2">Thưởng (Thu)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Số tiền (VND):</label>
+                        <input type="number" id="amount" placeholder="Ví dụ: 50000" min="1000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Ghi chú:</label>
+                        <input type="text" id="description" placeholder="Mua trà sữa, đổ xăng...">
+                    </div>
+
+                    <button type="submit" class="btn-submit">Ghi Nhận Giao Dịch</button>
+                </form>
+            </section>
+
+            <!-- CỘT PHẢI: PHÂN TÍCH BIỂU ĐỒ & AI INSIGHT -->
+            <section class="card chart-section">
+                <h2>📊 Phân Tích Chi Tiêu Tháng</h2>
+                <div class="chart-container">
+                    <!-- Nơi Chart.js vẽ biểu đồ tròn khuyết (Donut Chart) -->
+                    <canvas id="spendingChart"></canvas>
+                </div>
+                
+                <!-- GỢI Ý CHI TIÊU HỢP LÝ (AI / RULE-BASED INSIGHT) -->
+                <div class="ai-box">
+                    <h3>💡 Trợ lý AI gợi ý tối ưu:</h3>
+                    <p id="ai-suggestion">Vui lòng nhập thêm giao dịch để hệ thống hiểu thói quen tiêu dùng của bạn và đưa ra đề xuất hợp lý.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Nhúng file main.js để xử lý logic gọi API và vẽ biểu đồ -->
+    <script src="js/main.js"></script>
+</body>
+</html>

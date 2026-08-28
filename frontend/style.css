@@ -1,0 +1,169 @@
+/* =========================================================================
+   1. ĐỊNH DẠNG CHUNG (RESET & BASE)
+   ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    padding-bottom: 50px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #7f8c8d;
+}
+
+/* =========================================================================
+   2. BỐ CỤC DẠNG LƯỚI (DASHBOARD GRID)
+   ========================================================================= */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Chia làm 2 cột bằng nhau */
+    gap: 30px;
+}
+
+/* Định dạng các hộp nội dung (Cards) */
+.card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+/* =========================================================================
+   3. GIAO DIỆN FORM NHẬP LIỆU
+   ========================================================================= */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.form-group select, 
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.form-group select:focus, 
+.form-group input:focus {
+    border-color: #3498db; /* Đổi màu viền khi bấm vào điền số */
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #2ecc71; /* Màu xanh lá thân thiện */
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #27ae60;
+}
+
+/* =========================================================================
+   4. KHU VỰC ĐỒ THỊ VÀ AI BOX
+   ========================================================================= */
+.chart-container {
+    position: relative;
+    margin: 0 auto 25px auto;
+    height: 250px;
+    width: 250px; /* Định hình kích thước biểu đồ tròn */
+}
+
+/* Hộp thoại gợi ý thông minh của AI */
+.ai-box {
+    background-color: #e8f4fd; /* Màu xanh dương nhạt công nghệ */
+    border-left: 5px solid #3498db;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.ai-box h3 {
+    color: #2980b9;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.ai-box p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #34495e;
+}
+
+/* =========================================================================
+   5. THANH CẢNH BÁO CHI TIÊU QUÁ MỨC (REAL-TIME ALERT)
+   ========================================================================= */
+.alert-banner {
+    background-color: #e74c3c; /* Màu đỏ cảnh báo nguy hiểm */
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    animation: slideDown 0.3s ease-out;
+}
+
+.hidden {
+    display: none !important; /* Dùng để ẩn đi khi chưa vượt hạn mức */
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+/* Tự động chuyển màn hình về 1 cột dọc nếu xem trên điện thoại */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
