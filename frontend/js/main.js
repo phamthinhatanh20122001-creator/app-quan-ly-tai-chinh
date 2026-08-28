@@ -7,9 +7,10 @@ let spendingChart = new Chart(ctx, {
     data: {
         labels: ['Ăn uống', 'Di chuyển', 'Mua sắm', 'Hóa đơn điện nước'],
         datasets: [{
-            label: 'Chi tiêu (VND)',
-            data:, // Khởi tạo mảng số 0
-            backgroundColor: ['#2ecc71', '#3498db', '#9b59b6', '#e74c3c'],
+           label: 'Chi tiêu (VND)',
+data: [0, 0, 0, 0], // Khởi tạo mảng gồm 4 số 0 cho 4 danh mục chi tiêu
+backgroundColor: ['#2ecc71', '#3498db', '#9b59b6', '#e74c3c'],
+
             borderWidth: 1
         }]
     },
