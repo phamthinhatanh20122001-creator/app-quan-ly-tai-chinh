@@ -1,9 +1,6 @@
-// Thay đổi đường dẫn gốc đến Server Flask của bạn
 const API_URL = "http://127.0.0";
 
-// =========================================================================
 // 1. KHỞI TẠO BIỂU ĐỒ TRỐNG BAN ĐẦU
-// =========================================================================
 const ctx = document.getElementById('spendingChart').getContext('2d');
 let spendingChart = new Chart(ctx, {
     type: 'doughnut',
@@ -11,7 +8,7 @@ let spendingChart = new Chart(ctx, {
         labels: ['Ăn uống', 'Di chuyển', 'Mua sắm', 'Hóa đơn điện nước'],
         datasets: [{
             label: 'Chi tiêu (VND)',
-            data:, // Sẽ được cập nhật từ database
+            data:, // Khởi tạo mảng số 0
             backgroundColor: ['#2ecc71', '#3498db', '#9b59b6', '#e74c3c'],
             borderWidth: 1
         }]
@@ -22,34 +19,39 @@ let spendingChart = new Chart(ctx, {
     }
 });
 
-// Hàm tự động gọi lên Python để lấy số liệu thực tế từ MySQL vẽ lên đồ thị
+// Hàm tự động gọi lên Python để lấy số liệu thực tế từ MySQL
 function loadChartData() {
     fetch(`${API_URL}/analytics`)
         .then(response => response.json())
         .then(data => {
-            // Khởi tạo mảng dữ liệu 0 tương ứng với 4 danh mục chi tiêu
+            console.log("Dữ liệu thô nhận từ Python:", data);
+            
+            // Khởi tạo mảng dữ liệu tương ứng với 4 danh mục chi tiêu [Ăn uống, Di chuyển, Mua sắm, Hóa đơn]
             let chartData =;
             
-            data.forEach(item => {
-                if (item.id === 3) chartData[0] = float(item.total); // Ăn uống
-                if (item.id === 4) chartData[1] = float(item.total); // Di chuyển
-                if (item.id === 5) chartData[2] = float(item.total); // Mua sắm
-                if (item.id === 6) chartData[3] = float(item.total); // Hóa đơn
-            });
+            if (Array.isArray(data)) {
+                data.forEach(item => {
+                    // Sửa lỗi: Sử dụng parseFloat thay vì float
+                    if (item.id === 3) chartData[0] = parseFloat(item.total) || 0; // Ăn uống
+                    if (item.id === 4) chartData[1] = parseFloat(item.total) || 0; // Di chuyển
+                    if (item.id === 5) chartData[2] = parseFloat(item.total) || 0; // Mua sắm
+                    if (item.id === 6) chartData[3] = parseFloat(item.total) || 0; // Hóa đơn
+                });
+            }
 
-            // Nạp dữ liệu thật vào biểu đồ và vẽ lại
+            console.log("Mảng dữ liệu nạp vào Chart.js:", chartData);
+            
+            // Nạp mảng dữ liệu sạch vào biểu đồ và ép vẽ lại
             spendingChart.data.datasets[0].data = chartData;
             spendingChart.update();
         })
         .catch(error => console.error("❌ Lỗi tải dữ liệu biểu đồ:", error));
 }
 
-// Chạy hàm tải biểu đồ ngay khi vừa mở trang web lên
+// Chạy tải dữ liệu ngay khi mở trang
 loadChartData();
 
-// =========================================================================
-// 2. LƯU GIAO DỊCH VÀ NHẬN PHẢN HỒI THÔNG MINH TỪ PYTHON
-// =========================================================================
+// 2. LƯU GIAO DỊCH VÀ XỬ LÝ PHẢN HỒI THỜI GIAN THỰC
 document.getElementById('transaction-form').addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -58,14 +60,18 @@ document.getElementById('transaction-form').addEventListener('submit', function(
     const amount = parseFloat(document.getElementById('amount').value);
     const description = document.getElementById('description').value;
 
+    if (isNaN(amount) || amount <= 0) {
+        alert("Vui lòng nhập số tiền hợp lệ!");
+        return;
+    }
+
     const transactionData = {
-        wallet_id: walletId,
-        category_id: categoryId,
+        wallet_id: parseInt(walletId),
+        category_id: parseInt(categoryId),
         amount: amount,
         description: description
     };
 
-    // Gửi dữ liệu thật xuống Backend Python bằng phương thức POST
     fetch(`${API_URL}/add-transaction`, {
         method: 'POST',
         headers: {
@@ -76,29 +82,29 @@ document.getElementById('transaction-form').addEventListener('submit', function(
     .then(response => response.json())
     .then(result => {
         if (result.status === "success") {
-            alert("✅ Đã ghi nhận giao dịch thành công vào MySQL!");
+            alert("✅ Đã ghi nhận giao dịch thành công!");
 
-            // 1. Tải lại biểu đồ tròn để cập nhật số liệu mới nhất
+            // Gọi hàm cập nhật lại biểu đồ ngay lập tức
             loadChartData();
 
-            // 2. Xử lý tính năng Cảnh báo chi tiêu quá mức (Tiêu chí 4)
+            // Cập nhật giao diện cảnh báo hạn mức (Tiêu chí 4)
             const alertZone = document.getElementById('alert-zone');
             const alertMessage = document.getElementById('alert-message');
             if (result.alert) {
                 alertMessage.innerText = result.alert_message;
-                alertZone.classList.remove('hidden'); // Hiện thanh thông báo màu đỏ
+                alertZone.classList.remove('hidden');
             } else {
-                alertZone.classList.add('hidden'); // Ẩn đi nếu chi tiêu an toàn
+                alertZone.classList.add('hidden');
             }
 
-            // 3. Xử lý hiển thị Đề xuất thông minh (Tiêu chí 2 & 5)
+            // Hiển thị đề xuất thông minh (Tiêu chí 2 & 5)
             document.getElementById('ai-suggestion').innerText = result.ai_suggestion;
 
-            // Xóa trắng form nhập
+            // Xóa form nhập liệu
             document.getElementById('amount').value = '';
             document.getElementById('description').value = '';
         } else {
-            alert("❌ Lỗi xử lý từ hệ thống: " + result.error);
+            alert("❌ Lỗi hệ thống: " + result.error);
         }
     })
     .catch(error => {
